@@ -18,6 +18,10 @@ jobs:
           distribution: temurin
           java-version: 17
       - run: npm install
+      - name: Prepare web assets
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
       - run: npx cap add android
       - run: npx cap sync android
       - name: Build debug APK
