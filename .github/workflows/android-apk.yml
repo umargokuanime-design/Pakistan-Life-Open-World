@@ -18,6 +18,8 @@ jobs:
           distribution: temurin
           java-version: 17
       - run: npm install
+      - name: Verify game source
+        run: npm run verify
       - name: Prepare web assets
         run: |
           mkdir -p www
